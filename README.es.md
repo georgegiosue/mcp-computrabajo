@@ -7,6 +7,8 @@ Servidor MCP para Computrabajo, la bolsa de empleo más grande de Latinoamérica
 
 [English](README.md) · **Español**
 
+![Claude Code buscando trabajos de ingeniería de software en Lima con el servidor MCP](https://raw.githubusercontent.com/georgegiosue/mcp-computrabajo/master/images/image-1.png)
+
 ## Conectar
 
 **Claude Desktop y claude.ai** — Configuración → Conectores → Agregar conector personalizado:
@@ -45,15 +47,23 @@ hayas generado tú.
 
 > **Claude:** Eso envía MI_CV.pdf, tu CV predeterminado, y no se puede deshacer. ¿Confirmas?
 
+Funciona igual desde la terminal. Aquí Claude encuentra ofertas similares y postula a una:
+
+![Claude Code postulando a una oferta después de listar otras similares](https://raw.githubusercontent.com/georgegiosue/mcp-computrabajo/master/images/image-2.png)
+
+Y la postulación aparece en tu cuenta de Computrabajo:
+
+![La postulación enviada en la sección Mis postulaciones de Computrabajo](https://raw.githubusercontent.com/georgegiosue/mcp-computrabajo/master/images/image-3.png)
+
 ## Herramientas
 
-| Herramienta | Qué hace | Recibe |
-|-------------|----------|--------|
-| `search-jobs` | Busca ofertas por palabra clave y ubicación | `keyword`, `location?`, `country?`, `page?` |
-| `get-job-detail` | Publicación completa: descripción, sueldo, beneficios, empresa | `offerId`, `country?` |
-| `get-profile` | Tu CV: resumen, experiencia, estudios, idiomas, habilidades | `country?` |
-| `list-attached-cvs` | Tus CVs en Word/PDF subidos y cuál es el predeterminado | `country?` |
-| `apply-to-job` | Envía tu CV a una oferta | `offerId`, `country?` |
+| Herramienta         | Qué hace                                                       | Recibe                                      |
+| ------------------- | -------------------------------------------------------------- | ------------------------------------------- |
+| `search-jobs`       | Busca ofertas por palabra clave y ubicación                    | `keyword`, `location?`, `country?`, `page?` |
+| `get-job-detail`    | Publicación completa: descripción, sueldo, beneficios, empresa | `offerId`, `country?`                       |
+| `get-profile`       | Tu CV: resumen, experiencia, estudios, idiomas, habilidades    | `country?`                                  |
+| `list-attached-cvs` | Tus CVs en Word/PDF subidos y cuál es el predeterminado        | `country?`                                  |
+| `apply-to-job`      | Envía tu CV a una oferta                                       | `offerId`, `country?`                       |
 
 `get-profile`, `list-attached-cvs` y `apply-to-job` necesitan la cookie de
 sesión; buscar no. `country` es uno de `pe`, `co`, `mx`, `ar`, `cl`, `ec` y por
@@ -74,11 +84,11 @@ El paquete de npm publica el mismo servidor por stdio:
 claude mcp add computrabajo --env CT_COOKIES="<tu cookie>" -- npx mcp-computrabajo@latest
 ```
 
-| Variable | Default | Descripción |
-|----------|---------|-------------|
-| `CT_COOKIES` | — | Cadena de cookies de tu sesión del navegador |
-| `CT_COOKIES_FILE` | `~/.computrabajo/cookies.txt` | Archivo con la cookie, como alternativa |
-| `CT_COUNTRY` | `pe` | Código de país por defecto |
+| Variable          | Default                       | Descripción                                  |
+| ----------------- | ----------------------------- | -------------------------------------------- |
+| `CT_COOKIES`      | —                             | Cadena de cookies de tu sesión del navegador |
+| `CT_COOKIES_FILE` | `~/.computrabajo/cookies.txt` | Archivo con la cookie, como alternativa      |
+| `CT_COUNTRY`      | `pe`                          | Código de país por defecto                   |
 
 ## Desarrollo
 

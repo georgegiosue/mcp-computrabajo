@@ -7,6 +7,8 @@ MCP server for Computrabajo, Latin America's largest job board: search offers, r
 
 **English** · [Español](README.es.md)
 
+![Claude Code searching software engineering jobs in Lima through the MCP server](https://raw.githubusercontent.com/georgegiosue/mcp-computrabajo/master/images/image-1.png)
+
 ## Connect
 
 **Claude Desktop and claude.ai** — Settings → Connectors → Add custom connector:
@@ -44,15 +46,23 @@ cookie can act as you, so only paste one you generated yourself.
 
 > **Claude:** That submits MI_CV.pdf, your default CV, and can't be undone. Confirm?
 
+It works the same from the terminal. Here Claude finds similar offers and applies to one:
+
+![Claude Code applying to a job offer after listing similar ones](https://raw.githubusercontent.com/georgegiosue/mcp-computrabajo/master/images/image-2.png)
+
+And the application shows up in your Computrabajo account:
+
+![The submitted application listed under Mis postulaciones on Computrabajo](https://raw.githubusercontent.com/georgegiosue/mcp-computrabajo/master/images/image-3.png)
+
 ## Tools
 
-| Tool | Does | Takes |
-|------|------|-------|
-| `search-jobs` | Search offers by keyword and location | `keyword`, `location?`, `country?`, `page?` |
-| `get-job-detail` | Full posting: description, salary, benefits, company | `offerId`, `country?` |
-| `get-profile` | Your CV: summary, experience, studies, languages, skills | `country?` |
-| `list-attached-cvs` | Your uploaded Word/PDF CVs and which is the default | `country?` |
-| `apply-to-job` | Submit your CV to an offer | `offerId`, `country?` |
+| Tool                | Does                                                     | Takes                                       |
+| ------------------- | -------------------------------------------------------- | ------------------------------------------- |
+| `search-jobs`       | Search offers by keyword and location                    | `keyword`, `location?`, `country?`, `page?` |
+| `get-job-detail`    | Full posting: description, salary, benefits, company     | `offerId`, `country?`                       |
+| `get-profile`       | Your CV: summary, experience, studies, languages, skills | `country?`                                  |
+| `list-attached-cvs` | Your uploaded Word/PDF CVs and which is the default      | `country?`                                  |
+| `apply-to-job`      | Submit your CV to an offer                               | `offerId`, `country?`                       |
 
 `get-profile`, `list-attached-cvs` and `apply-to-job` need the session cookie;
 searching does not. `country` is one of `pe`, `co`, `mx`, `ar`, `cl`, `ec` and
@@ -72,11 +82,11 @@ The npm package ships the same server over stdio:
 claude mcp add computrabajo --env CT_COOKIES="<your cookie>" -- npx mcp-computrabajo@latest
 ```
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `CT_COOKIES` | — | Cookie string from your browser session |
-| `CT_COOKIES_FILE` | `~/.computrabajo/cookies.txt` | File holding the cookie instead |
-| `CT_COUNTRY` | `pe` | Default country code |
+| Variable          | Default                       | Description                             |
+| ----------------- | ----------------------------- | --------------------------------------- |
+| `CT_COOKIES`      | —                             | Cookie string from your browser session |
+| `CT_COOKIES_FILE` | `~/.computrabajo/cookies.txt` | File holding the cookie instead         |
+| `CT_COUNTRY`      | `pe`                          | Default country code                    |
 
 ## Development
 
