@@ -1,16 +1,18 @@
 import type { CountryCode } from "../config/api";
 
+function toSlug(text: string): string {
+  return encodeURIComponent(text.toLowerCase().replace(/\s+/g, "-"));
+}
+
 export function buildSearchUrl(
   country: CountryCode,
   keyword: string,
   location?: string,
   page?: number,
 ): string {
-  const slug = keyword.toLowerCase().replace(/\s+/g, "-");
-  let url = `https://${country}.computrabajo.com/trabajo-de-${slug}`;
+  let url = `https://${country}.computrabajo.com/trabajo-de-${toSlug(keyword)}`;
   if (location) {
-    const locSlug = location.toLowerCase().replace(/\s+/g, "-");
-    url = `${url}-en-${locSlug}`;
+    url = `${url}-en-${toSlug(location)}`;
   }
   if (page && page > 1) {
     url = `${url}?p=${page}`;
