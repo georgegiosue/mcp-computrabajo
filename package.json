@@ -29,6 +29,10 @@
   ],
   "author": "George Giosue",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/georgegiosue/mcp-computrabajo.git"
+  },
   "files": [
     "dist/src/*.js",
     "dist/src/*.d.ts"

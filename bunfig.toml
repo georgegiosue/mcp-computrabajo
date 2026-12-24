@@ -1,2 +1,6 @@
 [fmt]
-ignorePatterns = ["tests/fixtures/", "worker-configuration.d.ts"]
+ignorePatterns = [
+  "CHANGELOG.md",
+  "tests/fixtures/",
+  "worker-configuration.d.ts",
+]
