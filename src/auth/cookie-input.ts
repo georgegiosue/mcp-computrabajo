@@ -3,14 +3,10 @@ const REQUIRED_COOKIE = "asp.net_sessionid";
 const IDENTITY_COOKIES = ["uca", "ut"];
 
 export type CookieError =
-  | "empty"
-  | "not-a-cookie-string"
-  | "missing-session"
-  | "missing-identity";
+  "empty" | "not-a-cookie-string" | "missing-session" | "missing-identity";
 
 export type CookieCheck =
-  | { ok: true; cookies: string }
-  | { ok: false; error: CookieError };
+  { ok: true; cookies: string } | { ok: false; error: CookieError };
 
 function pairs(raw: string): Map<string, string> {
   const found = new Map<string, string>();

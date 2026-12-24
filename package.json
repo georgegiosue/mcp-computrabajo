@@ -36,7 +36,8 @@
   "scripts": {
     "build": "rm -rf dist && bun build --target=node ./src/index.ts --outdir=dist/src && bun run build:declaration",
     "build:declaration": "tsc --emitDeclarationOnly --project tsconfig.types.json",
-    "format": "bunx biome check --write",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "prepare": "husky",
     "prepublishOnly": "bun run build",
     "inspect": "bunx @modelcontextprotocol/inspector bun src/index.ts",
@@ -48,18 +49,17 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.12",
-    "@modelcontextprotocol/client": "2.4.0",
-    "@types/bun": "1.3.14",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/bun": "1.5.0",
     "husky": "9.1.7",
-    "wrangler": "4.163.0"
+    "wrangler": "4.177.0"
   },
   "peerDependencies": {
-    "typescript": "5.8.3"
+    "typescript": "7.1.2"
   },
   "dependencies": {
-    "@cloudflare/workers-oauth-provider": "0.10.3",
-    "@modelcontextprotocol/server": "2.4.0",
+    "@cloudflare/workers-oauth-provider": "1.5.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "cheerio": "1.2.0",
     "zod": "4.6.7"
   }
